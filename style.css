@@ -1,0 +1,169 @@
+/* Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #ffe6f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efeito de Fundo com Glitter */
+.glitter-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        radial-gradient(circle, #fff 10%, transparent 11%),
+        radial-gradient(circle, #ff66b2 10%, transparent 11%),
+        radial-gradient(circle, #fff 5%, transparent 6%),
+        radial-gradient(circle, #ffb3d9 15%, transparent 16%);
+    background-size: 40px 40px, 60px 60px, 30px 30px, 50px 50px;
+    background-position: 0 0, 20px 20px, 15px 15px, 25px 25px;
+    animation: glitterAnim 4s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes glitterAnim {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-40px); }
+}
+
+/* Container Principal */
+.container {
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    z-index: 1;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4.5rem;
+    color: #ff1493;
+    text-shadow: 2px 2px 0px #fff, 4px 4px 10px rgba(255, 20, 147, 0.5);
+    margin-bottom: 25px;
+}
+
+/* Estrutura 3D do Flashcard */
+.flashcard-container {
+    width: 100%;
+    height: 350px;
+    perspective: 1000px; /* Cria o efeito de profundidade 3D */
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 15px 35px rgba(255, 20, 147, 0.2);
+    border-radius: 25px;
+}
+
+/* Classe aplicada via JS para girar o card */
+.flashcard-container.flip .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Estilo Comum para Frente e Verso */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Esconde o lado oposto */
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border: 8px double #fff;
+}
+
+/* Frente do Card (Rosa Choque com Glitter) */
+.card-front {
+    background: linear-gradient(135deg, #ff66b2, #ff1493);
+    color: #ffffff;
+    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.card-front p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+/* Verso do Card (Branco com detalhes Rosa) */
+.card-back {
+    background: #ffffff;
+    color: #ff1493;
+    transform: rotateY(180deg);
+    box-shadow: inset 0 0 20px rgba(255, 182, 193, 0.4);
+}
+
+.card-back p {
+    font-size: 1.5rem; /* Fonte mais legível para respostas longas */
+    font-weight: bold;
+    text-align: center;
+}
+
+.click-hint {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 20px;
+    opacity: 0.8;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.card-front .click-hint { color: #ffe6f2; }
+.card-back .click-hint { color: #ff66b2; }
+
+/* Botões de Controle */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.btn {
+    flex: 1;
+    background: #ffffff;
+    color: #ff1493;
+    border: 3px solid #ff1493;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 20, 147, 0.1);
+}
+
+.btn:hover {
+    background: #ff1493;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
